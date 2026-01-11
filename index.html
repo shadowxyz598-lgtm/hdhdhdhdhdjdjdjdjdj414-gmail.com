@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KING ABHII - Best Tennis Analyst</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Yeh Trading Theme Hai - Dark & Pro Look */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background Lines (Trading Chart Style) */
+        body:before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px) 0 0 / 50px 50px,
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px) 0 0 / 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .main-container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: rgba(20, 20, 30, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.1),
+                inset 0 0 30px rgba(0, 255, 255, 0.05);
+        }
+        
+        /* Glowing Border Effect */
+        .main-container:before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #0080ff, #ff00ff, #ff0080);
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderGlow 4s linear infinite;
+            filter: blur(5px);
+        }
+        
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Header - Trading Style */
+        .header-bar {
+            background: linear-gradient(90deg, 
+                rgba(0, 255, 255, 0.1) 0%, 
+                rgba(0, 128, 255, 0.2) 50%, 
+                rgba(255, 0, 255, 0.1) 100%);
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-bar:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            animation: headerShine 3s infinite;
+        }
+        
+        @keyframes headerShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .header-text {
+            color: #00ffff;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Logo - Modern Trading Style */
+        .logo-container {
+            padding: 30px 20px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo-box {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, 
+                #00ffff 0%, 
+                #0080ff 50%, 
+                #ff00ff 100%);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: logoPulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes logoPulse {
+            0% { transform: scale(1); box-shadow: 0 0 30px rgba(0, 255, 255, 0.3); }
+            100% { transform: scale(1.03); box-shadow: 0 0 40px rgba(0, 255, 255, 0.5); }
+        }
+        
+        .logo-img {
+            width: 90%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Brand Name - Trading Style */
+        .brand-name {
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+        
+        .brand-name h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00ffff, #0080ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        .brand-name p {
+            color: #888;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Stats - Trading Terminal Style */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffff;
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .stat-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(0, 255, 255, 0.05), 
+                transparent);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-text {
+            font-size: 11px;
+            color: #888;
+            margin-top: 8px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        /* Language Selector - Trading Theme */
+        .lang-selector {
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+        
+        .lang-select {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 12px;
+            color: #00ffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300ffff'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .lang-select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Features - Terminal Box */
+        .features-box {
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            margin: 0 20px 25px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .features-box:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #00ffff, #0080ff);
+        }
+        
+        .features-title {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(40, 40, 50, 0.5);
+            border-radius: 10px;
+            border-left: 3px solid #00ffff;
+            transition: all 0.3s;
+        }
+        
+        .feature-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #00ffff;
+            font-size: 16px;
+        }
+        
+        .feature-text {
+            flex: 1;
+            font-size: 14px;
+            color: #ccc;
+            font-weight: 500;
+        }
+        
+        /* Predictions Box - Trading Terminal */
+        .predictions-box {
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            margin: 0 20px 25px;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .predictions-box:after {
+            content: 'LIVE';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff0080;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            animation: liveBlink 1s infinite;
+        }
+        
+        @keyframes liveBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .predictions-title {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(40, 40, 50, 0.5);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        
+        .match-teams {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .team-flag {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .team-names {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .prediction-badge {
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Timer - Trading Terminal Style */
+        .timer-box {
+            background: linear-gradient(135deg, 
+                rgba(0, 255, 255, 0.1) 0%, 
+                rgba(0, 128, 255, 0.2) 100%);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            margin: 0 20px 25px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .timer-title {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .time-block {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 75px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .time-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+        }
+        
+        .time-label {
+            font-size: 11px;
+            color: #888;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Telegram Button - Main CTA */
+        .telegram-cta {
+            padding: 0 20px;
+            margin: 30px 0;
+        }
+        
+        .telegram-button {
+            display: block;
+            background: linear-gradient(45deg, 
+                #0088cc 0%, 
+                #00aaff 50%, 
+                #0088cc 100%);
+            color: white;
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 136, 204, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .telegram-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 136, 204, 0.6);
+            background: linear-gradient(45deg, 
+                #00aaff 0%, 
+                #00ccff 50%, 
+                #00aaff 100%);
+        }
+        
+        .telegram-button:before {
+            content: '⚡';
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        /* Members Counter */
+        .members-box {
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            margin: 0 20px 25px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .members-box:before {
+            content: '🔥';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            animation: fire 1s infinite alternate;
+        }
+        
+        @keyframes fire {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+        
+        .member-count {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .member-text {
+            color: #888;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Testimonials */
+        .testimonials-box {
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+        
+        .testimonials-title {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .testimonial-card {
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 40px;
+            color: rgba(0, 255, 255, 0.3);
+            font-family: serif;
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .user-profit {
+            color: #00ff88;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .testimonial-text {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* Share Buttons */
+        .share-buttons {
+            display: flex;
+            gap: 15px;
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+        
+        .share-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+        }
+        
+        .facebook-btn {
+            background: linear-gradient(45deg, #1877F2, #0d5fbb);
+            color: white;
+            border: 1px solid rgba(24, 119, 242, 0.3);
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 25px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+            background: rgba(20, 20, 30, 0.8);
+        }
+        
+        .footer p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        /* Live Indicator */
+        .live-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff0080, #ff00ff);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(255, 0, 128, 0.4);
+            animation: pulseLive 1.5s infinite;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @keyframes pulseLive {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .main-container {
+                border-radius: 15px;
+            }
+            
+            .logo-box {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .brand-name h1 {
+                font-size: 28px;
+            }
+            
+            .member-count {
+                font-size: 40px;
+            }
+            
+            .time-block {
+                min-width: 65px;
+                padding: 12px;
+            }
+            
+            .time-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Live Indicator -->
+<div class="live-indicator">
+    <span> </span> LIVE TRADING
+</div>
+
+<div class="main-container">
+    <!-- Header -->
+    <div class="header-bar">
+        <div class="header-text" id="headerText">
+            TRADING SIGNALS LIVE | JOIN TELEGRAM CHANNEL
+        </div>
+    </div>
+    
+    <!-- Logo -->
+    <div class="logo-container">
+        <div class="logo-box">
+            <img src="https://i.postimg.cc/P5b2bycM/photo-2026-01-10-20-45-09.jpg" 
+                 alt="KING ABHII" 
+                 class="logo-img"
+                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjAiIGZpbGw9InVybCgjY29sb3IpIi8+Cjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDgiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSI+S0E8L3RleHQ+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImNvbG9yIiB4MT0iMCIgeTE9IjAiIHgyPSIxMjgiIHkyPSIxMjgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzAwZmZmZiIvPgo8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzAwODBmZiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjAwZmYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K';">
+        </div>
+    </div>
+    
+    <!-- Brand Name -->
+    <div class="brand-name">
+        <h1>KING ABHII</h1>
+        <p id="subtitle">BEST TENNIS TRADING ANALYST | 100K+ FOLLOWERS</p>
+    </div>
+    
+    <!-- Language Selector -->
+    <div class="lang-selector">
+        <select class="lang-select" id="langSelect" onchange="changeLanguage()">
+            <option value="en"> ENGLISH</option>
+            <option value="hi"> HINDI</option>
+            <option value="as"> ASSAMESE</option>
+            <option value="ml"> MALAYALAM</option>
+        </select>
+    </div>
+    
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-number">94%</span>
+            <span class="stat-text" id="stat1">WIN RATE</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-text" id="stat2">TOSS ACCURACY</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">24/7</span>
+            <span class="stat-text" id="stat3">SUPPORT</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">100K+</span>
+            <span class="stat-text" id="stat4">TRADERS</span>
+        </div>
+    </div>
+    
+    <!-- Features -->
+    <div class="features-box">
+        <div class="features-title">
+            <span> </span>
+            <span id="featureTitle">TRADING FEATURES</span>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">T</div>
+            <div class="feature-text" id="feature1">LIVE MATCH ANALYSIS & SIGNALS</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">N</div>
+            <div class="feature-text" id="feature2">100% ACCURATE TOSS PREDICTIONS</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">D</div>
+            <div class="feature-text" id="feature3">REAL-TIME TRADING UPDATES</div>
+        </div>
+    </div>
+    
+    <!-- Today's Predictions -->
+    <div class="predictions-box">
+        <div class="predictions-title">
+            <span> </span>
+            <span id="predictionTitle">TODAY'S TRADING SIGNALS</span>
+        </div>
+        <div class="match-row">
+            <div class="match-teams">
+                <div class="team-flag">T</div>
+                <div class="team-names">Live prediction </div>
+            </div>
+            <div class="prediction-badge" id="prediction1">BUY IND ✅</div>
+        </div>
+        <div class="match-row">
+            <div class="match-teams">
+                <div class="team-flag">D</div>
+                <div class="team-names">100% accuracy</div>
+            </div>
+            <div class="prediction-badge" id="prediction2">BUY ENG ✅</div>
+        </div>
+    </div>
+    
+    <!-- Countdown Timer -->
+    <div class="timer-box">
+        <div class="timer-title" id="timerTitle">  NEXT LIVE PREDICTION IN:</div>
+        <div class="timer-display">
+            <div class="time-block">
+                <span class="time-value" id="hours">02</span>
+                <span class="time-label" id="hoursLabel">HOURS</span>
+            </div>
+            <div class="time-block">
+                <span class="time-value" id="minutes">30</span>
+                <span class="time-label" id="minutesLabel">MINS</span>
+            </div>
+            <div class="time-block">
+                <span class="time-value" id="seconds">45</span>
+                <span class="time-label" id="secondsLabel">SECS</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Telegram Button -->
+    <div class="telegram-cta">
+        <a href="https://t.me/+CwsQyIVi4tc4MWU9" 
+           class="telegram-button" 
+           target="_blank"
+           id="telegramButton">
+           JOIN TELEGRAM CHANNEL
+        </a>
+    </div>
+   
+    
+         <!-- WHATSAPP -->
+    <div class="telegram-cta">
+        <a href="hhttps://t.me/MR_TOXIC_PRO" 
+           class="telegram-button" 
+           target="_blank"
+           id="WHATSAPPButton">
+           DEVELOPER 
+        </a>
+    </div>
+    
+      
+    <!-- Members Counter -->
+    <div class="members-box">
+        <div class="member-count" id="memberCount">15,260</div>
+        <div class="member-text" id="memberText">ACTIVE TRADERS </div>
+    </div>
+    
+    <!-- Testimonials -->
+    <div class="testimonials-box">
+        <div class="testimonials-title" id="testimonialsTitle">  PROFIT STORIES</div>
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="user-avatar">AK</div>
+                <div class="user-info">
+                    <div class="user-name" id="user1">AMIT KUMAR</div>
+                    <div class="user-profit">+Rs25,000 PROFIT</div>
+                </div>
+            </div>
+            <div class="testimonial-text" id="testimony1">
+                "King Abhii's signals are gold! Made 25k in just 2 days. Perfect for trading!"
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="user-avatar">RS</div>
+                <div class="user-info">
+                    <div class="user-name" id="user2">RAJESH SHARMA</div>
+                    <div class="user-profit">+Rs18,500 PROFIT</div>
+                </div>
+            </div>
+            <div class="testimonial-text" id="testimony2">
+                "Toss predictions 100% accurate! Best tennis trading analyst I've found."
+            </div>
+        </div>
+    </div>
+    
+    <!-- Share Buttons -->
+    <div class="share-buttons">
+        <button class="share-btn whatsapp-btn" onclick="shareWhatsApp()">
+            <span> </span>
+            <span id="shareWhatsapp">WHATSAPP</span>
+        </button>
+        <button class="share-btn facebook-btn" onclick="shareFacebook()">
+            <span> </span>
+            <span id="shareFacebook">FACEBOOK</span>
+        </button>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p> 2026 KING ABHII TENNIS TRADING</p>
+        <p id="footerNote">Professional trading signals | Telegram required for signals</p>
+        <p style="color: #00ffff; font-size: 12px; margin-top: 10px;"> Trade Responsibly ⚡</p>
+    </div>
+</div>
+
+<script>
+// Bhai, yeh pure trading theme ka code hai - KING ABHII ke liye
+
+// Variables
+let members = 15260;
+let hours = 2;
+let minutes = 30;
+let seconds = 45;
+let currentLang = 'en';
+
+// Language Data - Trading Terms Use Kiye
+const langData = {
+    en: [
+        "TRADING SIGNALS LIVE | JOIN TELEGRAM CHANNEL",
+        "BEST TENNIS TRADING ANALYST | 100K+ FOLLOWERS",
+        "WIN RATE", "TOSS ACCURACY", "SUPPORT", "TRADERS",
+        "TRADING FEATURES",
+        "LIVE MATCH ANALYSIS & SIGNALS",
+        "100% ACCURATE TOSS PREDICTIONS",
+        "REAL-TIME TRADING UPDATES",
+        "TODAY'S TRADING SIGNALS",
+        "BUY IND  ", "BUY ENG  ",
+        "NEXT LIVE PREDICTION IN:",
+        "HOURS", "MINS", "SECS",
+        "JOIN TELEGRAM CHANNEL",
+        "ACTIVE TRADERS",
+        "PROFIT STORIES",
+        "AMIT KUMAR", "RAJESH SHARMA",
+        "\"King Abhii's signals are gold! Made 25k in just 2 days. Perfect for trading!\"",
+        "\"Toss predictions 100% accurate! Best tennis trading analyst I've found.\"",
+        "WHATSAPP", "FACEBOOK",
+        "Professional trading signals | Telegram required for signals"
+    ],
+    hi: [
+        "ट्रेडिंग सिग्नल लाइव | टेलीग्राम चैनल जॉइन करें",
+        "बेस्ट टेनिस ट्रेडिंग एनालिस्ट | 100K+ फॉलोअर्स",
+        "जीत दर", "टॉस सटीकता", "सपोर्ट", "ट्रेडर्स",
+        "ट्रेडिंग फीचर्स",
+        "लाइव मैच एनालिसिस और सिग्नल",
+        "100% सटीक टॉस प्रिडिक्शन",
+        "रियल-टाइम ट्रेडिंग अपडेट",
+        "आज के ट्रेडिंग सिग्नल",
+        "IND खरीदें  ", "ENG खरीदें  ",
+        "  अगला सिग्नल:",
+        "घंटे", "मिनट", "सेकंड",
+        "टेलीग्राम चैनल जॉइन करें",
+        "एक्टिव ट्रेडर्स",
+        "  प्रॉफिट स्टोरीज",
+        "अमित कुमार", "राजेश शर्मा",
+        "\"किंग अभि के सिग्नल गोल्ड हैं! सिर्फ 2 दिन में 25k कमाए। ट्रेडिंग के लिए परफेक्ट!\"",
+        "\"टॉस प्रिडिक्शन 100% सटीक! मिला सबसे बेस्ट टेनिस ट्रेडिंग एनालिस्ट।\"",
+        "व्हाट्सएप", "फेसबुक",
+        "प्रोफेशनल ट्रेडिंग सिग्नल | सिग्नल के लिए टेलीग्राम जरूरी"
+    ],
+    as: [
+        "ট্ৰেডিং চিগনেল লাইভ | টেলিগ্ৰাম চেনেলত যোগদান কৰক",
+        "শ্ৰেষ্ঠ টেনিছ ট্ৰেডিং এনালিস্ট | 100K+ অনুগামী",
+        "বিজয়ৰ হাৰ", "টছ সঠিকতা", "সমৰ্থন", "ট্ৰেডাৰ",
+        "ট্ৰেডিং ফিচাৰ",
+        "লাইভ মেচ বিশ্লেষণ আৰু চিগনেল",
+        "100% সঠিক টছ ভৱিষ্যদ্বাণী",
+        "ৰিয়েল-টাইম ট্ৰেডিং আপডেট",
+        "আজিৰ ট্ৰেডিং চিগনেল",
+        "IND কিনক  ", "ENG কিনক  ",
+        "  পৰৱৰ্তী চিগনেল:",
+        "ঘণ্টা", "মিনিট", "ছেকেণ্ড",
+        "টেলিগ্ৰাম চেনেলত যোগদান কৰক",
+        "সক্ৰিয় ট্ৰেডাৰ",
+        "  লাভৰ কাহিনী",
+        "অমিত কুমাৰ", "ৰাজেশ শৰ্মা",
+        "\"কিং অভিৰ চিগনেল সোণ! মাত্ৰ 2 দিনত 25k উপাৰ্জন কৰিলো। ট্ৰেডিংৰ বাবে পাৰফেক্ট!\"",
+        "\"টছ ভৱিষ্যদ্বাণী 100% সঠিক! পোৱা শ্ৰেষ্ঠ টেনিছ ট্ৰেডিং এনালিস্ট।\"",
+        "ৱাটছএপ", "ফেচবুক",
+        "পেছাদাৰী ট্ৰেডিং চিগনেল | চিগনেলৰ বাবে টেলিগ্ৰাম লাগিব"
+    ],
+    ml: [
+        "ട്രേഡിംഗ് സിഗ്നൽ ലൈവ് | ടെലിഗ്രാം ചാനലിൽ ചേരുക",
+        "മികച്ച ടെന്നിസ് ട്രേഡിംഗ് അനലിസ്റ്റ് | 100K+ പിന്തുടരുന്നവർ",
+        "വിജയ ശതമാനം", "ടോസ് കൃത്യത", "പിന്തുണ", "ട്രേഡർമാർ",
+        "ട്രേഡിംഗ് ഫീച്ചറുകൾ",
+        "ലൈവ് മത്സര വിശകലനവും സിഗ്നലുകളും",
+        "100% കൃത്യമായ ടോസ് പ്രവചനങ്ങൾ",
+        "റിയൽ-ടൈം ട്രേഡിംഗ് അപ്ഡേറ്റുകൾ",
+        "ഇന്നത്തെ ട്രേഡിംഗ് സിഗ്നലുകൾ",
+        "IND വാങ്ങുക  ", "ENG വാങ്ങുക  ",
+        "  അടുത്ത സിഗ്നൽ:",
+        "മണിക്കൂർ", "മിനിറ്റ്", "സെക്കൻഡ്",
+        "ടെലിഗ്രാം ചാനലിൽ ചേരുക",
+        "സജീവ ട്രേഡർമാർ",
+        "  ലാഭ കഥകൾ",
+        "അമിത് കുമാർ", "രാജേഷ് ശർമ്മ",
+        "\"കിംഗ് അഭിയുടെ സിഗ്നലുകൾ സ്വർണ്ണം! 2 ദിവസത്തിനുള്ളിൽ 25k സമ്പാദിച്ചു. ട്രേഡിംഗിന് തികഞ്ഞത്!\"",
+        "\"ടോസ് പ്രവചനങ്ങൾ 100% കൃത്യം! കിട്ടിയ മികച്ച ടെന്നിസ് ട്രേഡിംഗ് അനലിസ്റ്റ്.\"",
+        "വാട്ട്സ്ആപ്പ്", "ഫേസ്ബുക്ക്",
+        "പ്രൊഫഷണൽ ട്രേഡിംഗ് സിഗ്നലുകൾ | സിഗ്നലുകൾക്ക് ടെലിഗ്രാം ആവശ്യം"
+    ]
+};
+
+// Language Change
+function changeLanguage() {
+    const lang = document.getElementById('langSelect').value;
+    currentLang = lang;
+    const data = langData[lang];
+    
+    // Update all text
+    document.getElementById('headerText').textContent = data[0];
+    document.getElementById('subtitle').textContent = data[1];
+    document.getElementById('stat1').textContent = data[2];
+    document.getElementById('stat2').textContent = data[3];
+    document.getElementById('stat3').textContent = data[4];
+    document.getElementById('stat4').textContent = data[5];
+    document.getElementById('featureTitle').textContent = data[6];
+    document.getElementById('feature1').textContent = data[7];
+    document.getElementById('feature2').textContent = data[8];
+    document.getElementById('feature3').textContent = data[9];
+    document.getElementById('predictionTitle').textContent = data[10];
+    document.getElementById('prediction1').textContent = data[11];
+    document.getElementById('prediction2').textContent = data[12];
+    document.getElementById('timerTitle').textContent = data[13];
+    document.getElementById('hoursLabel').textContent = data[14];
+    document.getElementById('minutesLabel').textContent = data[15];
+    document.getElementById('secondsLabel').textContent = data[16];
+    document.getElementById('telegramButton').textContent = data[17];
+    document.getElementById('memberText').textContent = data[18];
+    document.getElementById('testimonialsTitle').textContent = data[19];
+    document.getElementById('user1').textContent = data[20];
+    document.getElementById('user2').textContent = data[21];
+    document.getElementById('testimony1').textContent = data[22];
+    document.getElementById('testimony2').textContent = data[23];
+    document.getElementById('shareWhatsapp').textContent = data[24];
+    document.getElementById('shareFacebook').textContent = data[25];
+    document.getElementById('footerNote').textContent = data[26];
+}
+
+// Member Counter Animation
+function animateCounter() {
+    const counter = document.getElementById('memberCount');
+    let count = members;
+    
+    // Trading style - random increments
+    setInterval(() => {
+        // Simulate trading activity
+        const change = Math.floor(Math.random() * 5) + 1;
+        count += change;
+        
+        // Update with animation
+        counter.textContent = count.toLocaleString();
+        
+        // Occasionally show big jump (like successful trade)
+        if (Math.random() > 0.9) {
+            setTimeout(() => {
+                count += Math.floor(Math.random() * 20) + 10;
+                counter.textContent = count.toLocaleString();
+            }, 500);
+        }
+        
+        // Reset after reasonable growth
+        if (count > 16000) {
+            count = 15260 + Math.floor(Math.random() * 1000);
+        }
+    }, 8000);
+}
+
+// Countdown Timer with Trading Theme
+function startTradingTimer() {
+    const h = document.getElementById('hours');
+    const m = document.getElementById('minutes');
+    const s = document.getElementById('seconds');
+    
+    const timer = setInterval(() => {
+        seconds--;
+        
+        if (seconds < 0) {
+            seconds = 59;
+            minutes--;
+        }
+        
+        if (minutes < 0) {
+            minutes = 59;
+            hours--;
+        }
+        
+        if (hours < 0) {
+            // New trading signal!
+            hours = 1 + Math.floor(Math.random() * 3);
+            minutes = Math.floor(Math.random() * 60);
+            seconds = Math.floor(Math.random() * 60);
+            
+            // Flash animation for new signal
+            document.querySelector('.timer-box').style.animation = 'none';
+            setTimeout(() => {
+                document.querySelector('.timer-box').style.animation = '';
+            }, 10);
+            
+            // Show notification
+            if (Notification.permission === "granted") {
+                new Notification("  NEW TRADING SIGNAL!", {
+                    body: "New tennis match prediction available!",
+                    icon: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                });
+            }
+        }
+        
+        h.textContent = hours.toString().padStart(2, '0');
+        m.textContent = minutes.toString().padStart(2, '0');
+        s.textContent = seconds.toString().padStart(2, '0');
+    }, 1000);
+}
+
+// Share Functions
+function shareWhatsApp() {
+    const texts = {
+        en: "Join KING ABHII for amazing tennis trading signals! 94% win rate, 100% toss accuracy. Professional trading analysis. Join now: ",
+        hi: "KING ABHII से जुड़ें शानदार टेनिस ट्रेडिंग सिग्नल के लिए! 94% जीत दर, 100% टॉस सटीकता। प्रोफेशनल ट्रेडिंग एनालिसिस। अभी जॉइन करें: ",
+        as: "KING ABHII ত যোগদান কৰক অভিজ্ঞ টেনিছ ট্ৰেডিং চিগনেলৰ বাবে! 94% বিজয়ৰ হাৰ, 100% টছ সঠিকতা। পেছাদাৰী ট্ৰেডিং বিশ্লেষণ। এতিয়া যোগদান কৰক: ",
+        ml: "KING ABHII-ൽ ചേരുക അതിശയകരമായ ടെന്നിസ് ട്രേഡിംഗ് സിഗ്നലുകൾക്ക്! 94% വിജയ ശതമാനം, 100% ടോസ് കൃത്യത. പ്രൊഫഷണൽ ട്രേഡിംഗ് വിശകലനം. ഇപ്പോൾ ചേരുക: "
+    };
+    
+    const text = texts[currentLang] + window.location.href;
+    window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
+    
+    // Track share
+    console.log('Shared on WhatsApp:', new Date().toLocaleTimeString());
+}
+
+function shareFacebook() {
+    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank');
+    console.log('Shared on Facebook:', new Date().toLocaleTimeString());
+}
+
+// Telegram Link Click Tracking
+document.querySelector('.telegram-button').addEventListener('click', function(e) {
+    // Analytics tracking
+    console.log('Telegram link clicked:', new Date().toLocaleTimeString());
+    
+    // Open in new tab
+    e.target.setAttribute('target', '_blank');
+    
+    // Add click animation
+    this.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+        this.style.transform = '';
+    }, 200);
+});
+
+// Add Trading Terminal Effects
+function addTerminalEffects() {
+    // Make stats cards flash occasionally (like trading terminal)
+    setInterval(() => {
+        const randomCard = document.querySelectorAll('.stat-card')[Math.floor(Math.random() * 4)];
+        randomCard.style.boxShadow = '0 0 20px rgba(0, 255, 255, 0.5)';
+        setTimeout(() => {
+            randomCard.style.boxShadow = '';
+        }, 300);
+    }, 3000);
+    
+    // Add price ticker effect to member count
+    setInterval(() => {
+        const counter = document.getElementById('memberCount');
+        counter.style.transform = 'scale(1.02)';
+        setTimeout(() => {
+            counter.style.transform = 'scale(1)';
+        }, 100);
+    }, 5000);
+}
+
+// Page Load
+window.addEventListener('load', function() {
+    // Set default language
+    document.getElementById('langSelect').value = 'en';
+    changeLanguage();
+    
+    // Start animations
+    animateCounter();
+    startTradingTimer();
+    addTerminalEffects();
+    
+    // Request notifications
+    if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+    }
+    
+    // Add some interactivity to cards
+    document.querySelectorAll('.feature-item, .match-row, .testimonial-card').forEach(item => {
+        item.addEventListener('click', function() {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+    });
+    
+    // Easter egg for traders
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 't') {
+            // Trading mode activated
+            document.querySelector('.live-indicator').innerHTML = '<span> </span> TRADING MODE ACTIVATED';
+            document.querySelector('.live-indicator').style.background = 'linear-gradient(45deg, #00ff88, #00cc66)';
+            
+            setTimeout(() => {
+                document.querySelector('.live-indicator').innerHTML = '<span> </span> LIVE TRADING';
+                document.querySelector('.live-indicator').style.background = 'linear-gradient(45deg, #ff0080, #ff00ff)';
+            }, 3000);
+        }
+    });
+});
+
+// Simple analytics
+console.log('KING ABHII Trading Terminal Loaded:', new Date().toLocaleString());
+</script>
+
+</body>
+</html>
